@@ -25,6 +25,7 @@
 axon011.github.io/
 ├── index.html                      # THE site: markup + CSS + JS
 ├── activity.json                   # last commit + latest CI result per featured repo (read by the page)
+├── js/goatcounter-count.js         # local copy of GoatCounter count.js (source URL, date and hash in its header)
 ├── .github/workflows/activity.yml  # daily job that rewrites activity.json (commits as axon011)
 ├── Aravind_Pradeep_AI_Engineer.pdf # résumé PDF (side column, phone bar, contact)
 ├── 404.html                        # custom not-found page; still on the OLD tokens (Sora + Inter)
@@ -113,6 +114,19 @@ UTC (and on demand), uses `gh api` with the default token, and commits only when
 shows a line only for `ci == "success"`; the tutor has no CI, so it shows none.
 
 ---
+
+## Analytics (GoatCounter, added 2026-12-05)
+
+Cookieless visit counts, no consent banner. One `<script data-goatcounter=...>` line sits just before `</head>` in
+`index.html` and in `404.html`; the site code is the subdomain in that line (`aravindpradee`, provisional until
+Aravind confirms his account). The script is served from this repo (`/js/goatcounter-count.js`), so the only
+third-party request is the count endpoint `https://<code>.goatcounter.com/count`. No CSP exists on the site.
+
+Clicks are counted with `data-goatcounter-click` + `data-goatcounter-title` on static markup only. Names:
+`cv-download`, `contact-github`, `contact-linkedin`, `contact-email`, `contact-email-copy`, `project-<slug>`
+(card title, Code and limitations links share one name; the tutor has `project-deutsch-tutor` for the app and
+`project-deutsch-tutor-code` for the repo), `paper-arxiv`, `paper-code`, `paper-talk`. Give a new project card
+the same pair of attributes. Links the chat renders are not tagged and chat text is never sent.
 
 ## GitHub Username
 
