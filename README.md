@@ -46,10 +46,9 @@ Data            PostgreSQL  MySQL  SQL  Vector Databases
 
 | Project | Stack | Description |
 |---------|-------|-------------|
-| **Multi-Agent Research Pipeline** | LangGraph, CrewAI, FastAPI, Docker | 3-agent system (Planner, Researcher, Writer) with structured output and CI/CD |
+| **Multi-Agent Research Pipeline** | LangGraph, CrewAI, FastAPI, Docker | 4-agent LangGraph pipeline (Planner, Researcher, Writer, Critic): a router picks sources per question (arXiv, Wikipedia, GitHub, web search); useful sources for 85% of questions on 8 held-out topics at 1.93 searches per question; a research brief went from 240 s to 44 s median and USD 0.63 to 0.17 per run, partly because it now plans 3 questions instead of 5; tests grew from 66 to 174 |
 | **Production RAG + Eval Harness** | FastAPI, Qdrant, RAGAs, MLflow | Hybrid retrieval RAG API with benchmarking and experiment tracking |
 | **LLMOps Observability Dashboard** | Langfuse, React/TS, PostgreSQL, AWS | Auto-logging middleware with real-time cost/latency/feedback dashboard |
-| **GenAI Study Assistant** | FastAPI, React, GPT-4o, Azure | Live app: lecture notes to summaries, flashcards, quizzes via SSE streaming |
 | **Commercial RAG Assistant** | LangChain, Go, MQTT | Production RAG over company docs with agentic reasoning at Perinet |
 | **ViT Edge Optimization** | PyTorch, ONNX, ARM | M.Sc. thesis: pruning, quantization, and edge benchmarking |
 
