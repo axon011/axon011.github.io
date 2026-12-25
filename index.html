@@ -247,8 +247,8 @@ button.pt[aria-pressed=true]::before{background:var(--red)}
 .tk{display:block;padding:18px 24px 0}.tk b{display:flex;gap:12px;align-items:center;font-size:20px;line-height:1.2;font-weight:640;letter-spacing:-.015em}
 .tk b::before{content:"";border:solid transparent;border-width:10px 0 10px 16px;border-left-color:var(--red)}
 .tk span{display:block;font-size:16px;color:var(--soft);margin-top:4px}
-.talk{display:flex;flex-direction:column-reverse}.talk:hover b{text-decoration:underline}
-iframe.talk{aspect-ratio:16/9;border:0;display:block;margin:14px}
+.talk{display:flex;flex-direction:column-reverse}a.talk:hover b{text-decoration:underline}
+.talk.on{margin-bottom:auto}.talk.on iframe{aspect-ratio:16/9;border:0;display:block;margin:16px 20px 40px;width:calc(100% - 40px)}.tk span a{display:inline-block;padding:12px 0;margin:-12px 0}
 
 /* ---------- four agents ---------- */
 #p-agents{grid-column:1/6}#more-work>.pic{grid-column:6/13}
@@ -364,7 +364,7 @@ footer{margin-top:40px;display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:
   .rc-foot{gap:20px}.rc-bar{flex-basis:300px}
   .bench{display:grid;grid-template-columns:350px 1fr;gap:16px;padding:12px 22px 8px 12px}.pick{gap:10px}.bench .out span{min-height:6.5em}
   #p-tutor{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px 32px}#p-tutor>*+*{margin:0}#p-tutor>.panel{grid-column:1}#p-tutor>.tell{grid-column:2}
-  .talk{flex-direction:row;align-items:flex-end}.talk .art{flex:0 0 46%;padding-top:14px;box-sizing:content-box;width:46%}.strip .a{min-height:5.8em}.tk{align-self:flex-start}.last{display:grid;grid-template-columns:1fr 1fr}.last>div{padding-bottom:46px}.mail a{font-size:21px}.graph video{aspect-ratio:auto}.pn{font-size:16px}
+  a.talk{flex-direction:row;align-items:flex-end}.talk .art{flex:0 0 46%;padding-top:14px;box-sizing:content-box;width:46%}.strip .a{min-height:5.8em}.tk{align-self:flex-start}.last{display:grid;grid-template-columns:1fr 1fr}.last>div{padding-bottom:46px}.mail a{font-size:21px}.graph video{aspect-ratio:auto}.pn{font-size:16px}
 }
 @media (max-width:340px){.stub b{font-size:19px;padding-right:20px}.stub.wip b{font-size:18px}}
 @media (max-width:559px){
@@ -759,10 +759,13 @@ const fb=$$('#fset button'),fp=$$('button.pt');
 function fus(k){press(fb,k);press(fp,k);$('ftxt').textContent=FT[k]}
 [fb,fp].forEach(l=>l.forEach((b,i)=>b.onclick=()=>fus(i)));
 
-/* the talk loads from YouTube only after a press; with a modifier key it stays an ordinary link */
-$('talk').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||location.protocol==='file:')return; e.preventDefault();
-  const f=document.createElement('iframe'); f.className='talk'; f.title='Conference talk on Fusion, from the results'; f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true;
-  f.referrerPolicy='strict-origin-when-cross-origin'; f.src='https://www.youtube-nocookie.com/embed/fZLU2UiiV9k?start=417&autoplay=1'; $('talk').replaceWith(f); f.focus()});
+/* the talk plays inside its card, in the place of the drawing. It loads from YouTube only after a press; with a modifier key, or opened as a file, it stays an ordinary link */
+{const a=$('talk'),t=a.querySelector('.tk span'),here=location.protocol!=='file:';if(here)t.textContent='Press to play it here. Loads from YouTube, 15 minutes in full.';
+a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||!here)return; e.preventDefault();
+  const f=document.createElement('iframe'),d=document.createElement('div'); f.title='Conference talk on Fusion, from the results'; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+  f.referrerPolicy='strict-origin-when-cross-origin'; f.src='https://www.youtube-nocookie.com/embed/fZLU2UiiV9k?start=417&autoplay=1';
+  a.parentElement.style.minHeight=a.parentElement.offsetHeight+'px'; d.className='talk on'; d.append(f,a.querySelector('.tk'));
+  t.innerHTML='15 minutes in full. <a href="'+a.href.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener">Open on YouTube</a>'; a.replaceWith(d); f.focus()})}
 
 /* copy email */
 const msg=$('em-msg');
