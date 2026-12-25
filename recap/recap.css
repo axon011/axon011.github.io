@@ -1,0 +1,23 @@
+/* Recap. Colours come from the page: --rc-paper --rc-ink --rc-fill --rc-coat --rc-red --rc-sun --rc-hair */
+:where(.rc){--rc-paper:#fbfdfd;--rc-ink:#1a2140;--rc-fill:#8fd0e4;--rc-coat:#8fd0e4;--rc-red:#b5210f;--rc-sun:#FFC233;--rc-hair:#1a2140}
+.rc-i{fill:var(--rc-ink)}.rc-p{fill:var(--rc-paper)}.rc-f{fill:var(--rc-fill)}.rc-b{fill:var(--rc-coat)}.rc-r{fill:var(--rc-red)}.rc-s{fill:var(--rc-sun)}.rc-h{fill:var(--rc-hair)}.rc-n{fill:none}
+.rc-o{stroke:var(--rc-ink);stroke-linejoin:round;stroke-linecap:round}
+.rc-chip{stroke:var(--rc-ink);stroke-width:1}
+.rc-w{fill:#fbfdfd}
+.rc-t,.rc-d{fill:var(--rc-ink);font-family:Shan,cursive;font-weight:500}.rc-d{fill:#1a2140}
+
+/* one composition for phones, one for everything wider. Both sit on the ground line */
+.rc-pic svg{display:block;width:100%;height:100%;overflow:hidden}
+.rc-pic .rc-sq{display:none}
+@media (max-width:559px){.rc-pic .rc-sq{display:block}.rc-pic .rc-wd{display:none}}
+.rc-note a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+.rc-bar{display:flex;align-items:center;gap:14px;min-height:44px}
+.rc-play{min-width:112px;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 16px 0 10px;font-weight:600;background:var(--rc-ink);color:var(--rc-paper);flex:none}
+.rc-play svg{fill:currentColor}.rc-play span{padding-top:.12em}
+.rc-play:hover{background:var(--rc-red)}
+.rc-marks{display:flex;flex:1;gap:4px;min-width:0;max-width:420px}
+.rc-marks button{flex:1;min-width:24px;height:44px;display:flex;align-items:center}
+.rc-marks i{display:block;width:100%;height:6px;background:color-mix(in srgb,var(--rc-ink) 26%,transparent);overflow:hidden}
+.rc-marks b{display:block;height:100%;background:var(--rc-ink);transform:scaleX(0);transform-origin:0 0}
+.rc-marks button:hover i,.rc-marks [data-now] i{height:12px}
+.rc-pic{width:100%;height:100%}
