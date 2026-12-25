@@ -22,6 +22,9 @@ the page itself, on recorded data: nothing on the page calls a model.
 - `media/` holds screen recordings of the real apps. They load only when you reach or start them.
 - `recap/` is the drawn half-minute recap on the first screen. It plays once, without sound, and has a pause button. The page itself
   carries its first picture as SVG, which stays when motion is off or JavaScript is missing.
+- `ask/ask.js` answers questions in the "Ask me" section. It compares a question with prepared ones in the browser (BM25, typo repair,
+  some German) and shows the closest prepared answer, or says it has none. No language model and no request; it loads when the section is near.
+  GoatCounter gets one plain "used" count per visit, never the question.
 - The conference talk loads from youtube-nocookie.com only after a click.
 - Hosted on GitHub Pages from `main`, with the custom domain in `CNAME`.
 
@@ -32,6 +35,7 @@ the page itself, on recorded data: nothing on the page calls a model.
 | `index.html` | the site |
 | `404.html` | not-found page, same look as the site |
 | `media/`, `recap/`, `fonts/` | clips, drawn recap, fonts |
+| `ask/` | prepared answers and their matcher |
 | `activity.json` | repo activity, updated by the workflow |
 | `Aravind_Pradeep_AI_Engineer.pdf` | résumé |
 | `og.png`, `favicon.*`, `apple-touch-icon.png` | share image and icons |
@@ -47,5 +51,5 @@ python -m http.server 8000
 
 ## Notes
 
-The numbers on the page come from the project repos (linked beside each one). If a number there changes, `index.html` and the
+The numbers on the page come from the project repos (linked beside each one). If a number there changes, `index.html`, `ask/ask.js` and the
 recap notes need the same edit.
