@@ -1,5 +1,5 @@
 /* Recap: a short ink drawing of Aravind Pradeep's work, the lead picture of the page. No dependencies.
-   Recap.mount(el) turns the still in fragment.html into the film. Recap.svg(t, square) returns the drawing at any second.
+   Recap.mount(el) turns the still in fragment.html into the film, which loops until someone pauses it. Recap.svg(t, square) returns the drawing at any second.
    Two compositions: wide 960x540 and square 480x480 (phones). He stands on the page's own ground line, which is not drawn here. */
 (function (root) {
 'use strict';
@@ -277,20 +277,22 @@ function model(x, F) { return memo('md', () => card(x - 40, F - 268, 122, 266, 9
 /* ---------- timeline ---------- */
 let acc = 0; scenes.forEach((s, i) => { s.at = acc; s.dur = s.d + (i ? T : 0); acc += s.dur; s.hold = s.at + (i ? T : 0) + s.still });
 const TOTAL = round(acc * 100) / 100;
+const HOLD = 3, LOOP = round((TOTAL + HOLD + T) * 100) / 100;   // the last scene rests, then he walks back to the first
 const sceneAt = t => { let i = 0; scenes.forEach((s, j) => { if (t >= s.at - 1e-6) i = j }); return i };
 function draw(t, P) {
-  t = min(TOTAL, max(0, t)); const i = sceneAt(t), W = P ? 480 : 960, F = P ? 446 : 500, s = scenes[i], l = t - s.at - (i ? T : 0);
+  t = min(LOOP, max(0, t)); const wrap = t >= TOTAL + HOLD, i = wrap ? 0 : sceneAt(t), W = P ? 480 : 960, F = P ? 446 : 500, s = scenes[i], l = wrap ? min(-1e-6, t - LOOP) : t - s.at - (i ? T : 0);
   let pic = null;
   let v, p, b, c, h;
   if (l >= 0) { v = s.f(l, P, F); pic = v.pic; p = v.p; b = v.b; c = v.c; h = v.h }
   else {   // the wall moves past while he walks to the next station
-  const u = 1 + l / T, a = scenes[i - 1], o = a.f(a.d, P, F); v = s.f(0, P, F); const e = E(u, .04, .96), w = E(u, 0, .16) * (1 - E(u, .8, 1)), pan = x => (g => `<g transform="translate(${f1(x)} 0)">${g}</g>`);
+  const u = 1 + l / T, a = wrap ? scenes[scenes.length - 1] : scenes[i - 1], o = a.f(a.d + (wrap ? HOLD : 0), P, F); v = s.f(0, P, F); const e = E(u, .04, .96), w = E(u, 0, .16) * (1 - E(u, .8, 1)), pan = x => (g => `<g transform="translate(${f1(x)} 0)">${g}</g>`);
   if (o.pic) pic = [o.pic[0] - W * e, ...o.pic.slice(1)]; if (v.pic) pic = [v.pic[0] + W * (1 - e), ...v.pic.slice(1)];
   p = lerp(o.p, v.p, E(u, .05, .95)); p.dir = v.p.dir; const carry = i === 1; p = swing(walk(p, u * 300 + 20, w, 1), w, carry ? 0 : 1, carry ? 0 : 1);
   if (carry) { const N = p.neck, k = E(u, 0, .3); p.hn = mix(o.p.hn, [N[0] + 62, N[1] + 86], k); p.hf = mix(o.p.hf, [N[0] + 66, N[1] + 46], k); if (u > .75) { const z = E(u, .75, 1); p.hn = mix(p.hn, v.p.hn, z); p.hf = mix(p.hf, v.p.hf, z) } }
   b = pan(-W * e)(o.b) + pan(W * (1 - e))(v.b); c = pan(-W * e)(o.c) + (carry ? '' : pan(W * (1 - e))(v.c));
   h = carry ? g => { const z = E(u, .8, 1), m = [g.hn[0] + 42, g.hn[1] - 24], q = mix(m, v.sheetAt, z); return [found(q[0], q[1], 4 * (1 - z), 1, 1), ''] } : NONE;
   if (i === 5) c += pan(W * (1 - e))(v.h({})[0]);
+  if (wrap) b += pan(-W * e)(o.h({})[0]);   // the suitcase stays behind
   if (i === 3) b += pan(-W * e)(o.h({})[0]);
   }
   const g = figure(p, 0), H = h(g);
@@ -298,10 +300,10 @@ function draw(t, P) {
 }
 const image = (q, src = PHOTO) => q ? `<image href="${src}" x="${f1(q[0])}" y="${q[1]}" width="${q[2]}" height="${q[2]}" preserveAspectRatio="xMidYMid slice"/>` : '';
 const svg = (t, P, src) => { const d = draw(t, P); return image(d.pic, src) + d.ink };
-const noteAt = t => { const i = sceneAt(t), s = scenes[i], l = t - s.at, z = i < scenes.length - 1 ? s.dur - l : 9; return { i, text: s.note, to: s.to, o: min(i ? E(l, .22, .6) : 1, 1 - E(-z, -.16, 0)) } };
+const noteAt = t => { if (t >= TOTAL + HOLD) t = 0; const i = sceneAt(t), s = scenes[i], l = t - s.at, z = i < scenes.length - 1 ? s.dur - l : 9; return { i, text: s.note, to: s.to, o: min(i ? E(l, .22, .6) : 1, 1 - E(-z, -.16, 0)) } };
 
 /* ---------- player ---------- */
-const ICON = { play: 'M8 5L19 12L8 19Z', pause: 'M7 5h4v14H7ZM13 5h4v14h-4Z', again: 'M12 5V1.500L6.500 6.500L12 11.500V8A5.500 5.500 0 1 1 6.500 13.500H3.500A8.500 8.500 0 1 0 12 5Z' };
+const ICON = { play: 'M8 5L19 12L8 19Z', pause: 'M7 5h4v14H7ZM13 5h4v14h-4Z' };
 const icon = n => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 const vb = P => P ? '0 -12 480 458' : '80 84 880 416';   // both end on the ground line
 const LAST = scenes.length - 1, FPS = 30;
@@ -310,7 +312,7 @@ function mount(el, { start = 1500 } = {}) {
   if (el.recap) return el.recap;
   const calm = root.matchMedia('(prefers-reduced-motion:reduce)').matches, narrow = root.matchMedia('(max-width:559px)');
   const art = el.querySelector('.rc-pic'), link = el.querySelector('.rc-note a'), bar = el.querySelector('.rc-bar');
-  let t = scenes[0].hold, playing = false, raf = 0, last = 0, cur = 0, wants = !calm, seen = false, ready = false, fresh = false;
+  let t = scenes[0].hold, playing = false, raf = 0, last = 0, cur = 0, wants = !calm, seen = false, ready = false, fresh = false, held = false;
   let pic, ink, face;
   function takeOver() {   // the still in the page stays until something has to move, so loading does no drawing twice
     art.innerHTML = '<svg role="img"><image preserveAspectRatio="xMidYMid slice" visibility="hidden"></image><g></g></svg>';
@@ -318,10 +320,10 @@ function mount(el, { start = 1500 } = {}) {
   }
   bar.innerHTML = `<button type="button" class="rc-play"></button><div class="rc-marks" role="group" aria-label="Scenes">${scenes.map((s, i) => `<button type="button" aria-label="Scene ${i + 1}: ${s.note}"><i><b></b></i></button>`).join('')}</div>`;
   const btn = bar.firstChild, marks = [...bar.querySelectorAll('.rc-marks button')];
-  function label() { const n = playing ? 'pause' : t >= TOTAL ? 'again' : 'play'; if (btn.dataset.n === n) return; btn.dataset.n = n; btn.innerHTML = icon(n) + `<span>${{ pause: 'Pause', again: 'Replay', play: 'Play' }[n]}</span>` }
+  function label() { const n = playing ? 'pause' : 'play'; if (btn.dataset.n === n) return; btn.dataset.n = n; btn.innerHTML = icon(n) + `<span>${{ pause: 'Pause', play: 'Play' }[n]}</span>` }
   function render(s) {
     if (!face) takeOver();
-    t = min(TOTAL, max(0, s)); const P = narrow.matches, n = noteAt(t), d = draw(t, P);
+    t = max(0, s) % LOOP; const P = narrow.matches, n = noteAt(t), d = draw(t, P);
     face.setAttribute('viewBox', vb(P)); ink.innerHTML = d.ink; pic.setAttribute('visibility', d.pic ? 'visible' : 'hidden');
     if (n.i === 2 && !pic.hasAttribute('href')) pic.setAttribute('href', PHOTO);   // fetched one scene ahead
     if (d.pic) { pic.setAttribute('href', PHOTO); pic.setAttribute('x', f1(d.pic[0])); pic.setAttribute('y', d.pic[1]); pic.setAttribute('width', d.pic[2]); pic.setAttribute('height', d.pic[2]) }
@@ -329,16 +331,18 @@ function mount(el, { start = 1500 } = {}) {
     mark();
   }
   function mark() {
-    marks.forEach((b, i) => { b.toggleAttribute('data-now', i === cur); i === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); b.firstChild.firstChild.style.transform = `scaleX(${cl((t - scenes[i].at) / scenes[i].dur).toFixed(3)})` });
+    marks.forEach((b, i) => { b.toggleAttribute('data-now', i === cur); i === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); b.firstChild.firstChild.style.transform = `scaleX(${cl(((t >= TOTAL + HOLD ? 0 : t) - scenes[i].at) / scenes[i].dur).toFixed(3)})` });
   }
-  function tick(now) { raf = root.requestAnimationFrame(tick); const dt = (now - last) / 1000; if (dt < 1 / FPS - .004) return; last = now; render(t + min(.1, dt)); if (t >= TOTAL) { wants = false; stop() } }
+  function tick(now) { raf = root.requestAnimationFrame(tick); const dt = (now - last) / 1000; if (dt < 1 / FPS - .004) return; last = now; render(t + min(.1, dt)); }
   function go() { if (playing) return; playing = true; label(); last = root.performance.now(); raf = root.requestAnimationFrame(tick) }
   function stop() { playing = false; root.cancelAnimationFrame(raf); label() }
-  const settle = () => wants && seen && ready ? go() : stop();   // plays only while it is wanted and on screen
-  function play() { if (t >= TOTAL) t = 0; else if (fresh) t = scenes[cur].at; fresh = false; ready = seen = wants = true; settle() }
+  const settle = () => wants && seen && ready && !held ? go() : stop();   // plays only while it is wanted and on screen
+  function play() { if (fresh) t = scenes[cur].at; fresh = false; ready = seen = wants = true; settle() }
   function pause() { wants = false; stop() }
   function jump(i) { i = max(0, min(LAST, i)); if (playing) render(scenes[i].at); else { fresh = true; wants = false; render(scenes[i].hold); label() } }   // paused: show the finished drawing
   btn.onclick = () => playing ? pause() : play();
+  // the caption changes with the scenes. While the keyboard is on it the film rests, so the link does not change under the reader and is not read out again and again
+  link.addEventListener('focus', () => { held = link.matches(':focus-visible'); settle() }); link.addEventListener('blur', () => { held = false; settle() });
   marks.forEach((b, i) => b.onclick = () => jump(i));
   bar.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); jump(cur + d); if (e.target !== btn) marks[cur].focus() });
   narrow.addEventListener('change', () => face && render(t));
@@ -346,7 +350,7 @@ function mount(el, { start = 1500 } = {}) {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; settle() }, { threshold: .2 }).observe(art);
   const begin = () => root.setTimeout(() => { ready = true; settle() }, start);
   root.document.readyState === 'complete' ? begin() : root.addEventListener('load', begin);
-  return el.recap = { render: s => { fresh = false; render(s); label() }, play, pause, jump, get time() { return t }, get scene() { return cur }, get playing() { return playing }, duration: TOTAL };
+  return el.recap = { render: s => { fresh = false; render(s); label() }, play, pause, jump, get time() { return t }, get scene() { return cur }, get playing() { return playing }, duration: TOTAL, loop: LOOP };
 }
-root.Recap = { art: { figure, stand, line, card, at, box, bz, mix, letters, shape, model }, mount, svg, draw, noteAt, scenes: scenes.map(s => ({ note: s.note, to: s.to, alt: s.alt, start: s.at, still: s.hold })), duration: TOTAL, viewBox: vb };
+root.Recap = { art: { figure, stand, line, card, at, box, bz, mix, letters, shape, model }, mount, svg, draw, noteAt, scenes: scenes.map(s => ({ note: s.note, to: s.to, alt: s.alt, start: s.at, still: s.hold })), duration: TOTAL, loop: LOOP, viewBox: vb };
 })(typeof window === 'undefined' ? globalThis : window);
