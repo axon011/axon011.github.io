@@ -149,9 +149,9 @@ const scenes = [
   // the two search scores as bars from zero, true to length
   const bars = [['0.690', 690, 'f', 'combined'], ['0.652', 652, 'p', 'keywords']].map(([n, v, c, q], i) => {
       const k = E(t, 1.95 + i * .3, 2.55 + i * .3), X = P ? 186 : 712, Y0 = P ? 14 + i * 36 : 206 + i * 116, w = v / 690 * (P ? 170 : 204) * k, hh = P ? 24 : 38; if (!k) return '';
-      return card(X, Y0, w, hh, 95 + i, c, 3) + letters(n, P ? X + 184 : X, P ? Y0 + 21 : Y0 + 74, P ? 1.15 : 1.5, { k: E(t, 2.3 + i * .3, 2.8 + i * .3) }) + (P ? '' : letters(q, X + 110, Y0 + 74, .95, { k: E(t, 2.3 + i * .3, 2.8 + i * .3) }));
+      return card(X, Y0, w, hh, 95 + i, c, 3) + letters(n, P ? X + 184 : X, P ? Y0 + 21 : Y0 + 74, P ? 1.15 : 1.5, { k: E(t, 2.3 + i * .3, 2.8 + i * .3) }) + (P ? '' : letters(q, X + 110, Y0 + 74, 1.1, { k: E(t, 2.3 + i * .3, 2.8 + i * .3) }));
   }).join('');
-  const what = P ? '' : letters('search score', 712, 190, .95, { k: E(t, 1.95, 2.45) });
+  const what = P ? '' : letters('search score', 712, 190, 1.1, { k: E(t, 1.95, 2.45) });
   return { p: breathe(pose, t), b: stack + what + bars, h: () => [t > 1.18 ? found(sc[0], sc[1], num(-2, 4, show) * show, max(.045, show), E(t, 2.1, 2.5)) : '', ''], c: '' };
   } },
   /* 2: four agents, the last one sends a line back */
@@ -201,9 +201,9 @@ const scenes = [
   const gate = memo('gt' + P, () => card(gx, top, 18, F - top, 36, 'f') + card(gx + gw, top, 18, F - top, 37, 'f') + card(gx - 10, top - 20, gw + 38, 26, 38, 'f'));
   const arm = at(gx + 9, by + 32, memo('arm' + P, () => rect(0, -7, gw + 8, 14, 'p') + [0, 1, 2].map(i => rect(8 + i * (gw / 3), -7, gw / 6, 14, 'r')).join('') + line(box(0, -7, gw + 8, 14, 1), 3, 39)) + '<circle class="rc-i" r="8"/>', -72 * lift);
   // the tag: out of the slot, swings, he takes it and brings it up to read; at the end it hangs back on the gate
-  const slot = [gx - 2, F - 250], o = E(t, 1.7, 2.0), take = E(t, 2.0, 2.45), leave = E(t, 3.25, 3.6), tw = P ? 156 : 178, th = 58;
-  const hang = [slot[0] - tw / 2 - 16, F - 196], hold = P ? [x + 118, F - 262] : [x + 142, F - 258], c0 = mix([slot[0] + tw / 2, F - 236], hang, o), c = mix(c0, hold, take - leave), rot = (1 - o) * 0 + ring(t, 1.95, 9, 3.4) * 7 * (1 - take) - 3 * take * (1 - leave) + ring(t, 3.5, 12, 5) * 4;
-  const tag = memo('tag' + P, () => { const q = [[-tw / 2, -th / 2], [tw / 2 - 20, -th / 2], [tw / 2, 0], [tw / 2 - 20, th / 2], [-tw / 2, th / 2], [-tw / 2, -th / 2 - 1]]; return shape(q, 's') + line(q, 3.6, 46, { wob: .5, taper: .8 }) + `<circle class="rc-p rc-o" cx="${tw / 2 - 16}" cy="0" r="4.500" stroke-width="2.600"/>` + letters('$0.00005', -tw / 2 + 14, 13, P ? .95 : 1.1, { c: 'd' }) });
+  const slot = [gx - 2, F - 250], o = E(t, 1.7, 2.0), take = E(t, 2.0, 2.45), leave = E(t, 3.25, 3.6), tw = P ? 180 : 178, th = 58;
+  const hang = [slot[0] - tw / 2 - 16, F - 196], hold = P ? [x + 130, F - 262] : [x + 142, F - 258], c0 = mix([slot[0] + tw / 2, F - 236], hang, o), c = mix(c0, hold, take - leave), rot = (1 - o) * 0 + ring(t, 1.95, 9, 3.4) * 7 * (1 - take) - 3 * take * (1 - leave) + ring(t, 3.5, 12, 5) * 4;
+  const tag = memo('tag' + P, () => { const q = [[-tw / 2, -th / 2], [tw / 2 - 20, -th / 2], [tw / 2, 0], [tw / 2 - 20, th / 2], [-tw / 2, th / 2], [-tw / 2, -th / 2 - 1]]; return shape(q, 's') + line(q, 3.6, 46, { wob: .5, taper: .8 }) + `<circle class="rc-p rc-o" cx="${tw / 2 - 16}" cy="0" r="4.500" stroke-width="2.600"/>` + letters('$0.00005', -tw / 2 + 14, 13, P ? 1.16 : 1.1, { c: 'd' }) });
   const cr = cos(rot / 57.3), hole = [c[0] + (tw / 2 - 16) * cr, c[1] + (tw / 2 - 16) * sin(rot / 57.3)];
   const tagS = o > 0 ? `<g clip-path="url(#rcslot)">${line(bz(hole, [(hole[0] + slot[0]) / 2, max(hole[1], slot[1]) + 14 * (1 - .4 * take)], [slot[0] + 8, slot[1]]), 2.4, 47, { wob: 0 })}${at(c[0], c[1], tag, rot)}</g>` : '';
   let p = stand(x, F, { l: 5 - press * 6 + hit * 9 + 5 * (take - leave), tilt: num(4, -3, E(t, .7, 1.2)) + 9 * (take - leave), ...live(t + 1.9) });
@@ -252,7 +252,7 @@ const scenes = [
   { d: 4.3, still: 4.3, to: '#contact', note: 'M.Sc. AI due February 2027. Available from March 2027.', alt: 'He tears February off a calendar. March 2027 is underneath. He stands with a suitcase next to his CV.', f(t, P, F) {
   const x0 = P ? 82 : 252, cx = P ? 178 : 334, cy = P ? 40 : 122, w = P ? 172 : 190, h = P ? 154 : 172;
   const reach = E(t, .05, .45), ant = bump(t, .4, .68), yank = E(t, .64, .92), rel = .86, bend = E(t, 1.35, 1.75), rise = E(t, 1.85, 2.2), dn = bend * (1 - rise), go = P ? 0 : E(t, 2.15, 3.15), x = x0 + go * 330, set = P ? E(t, 2.6, 2.95) : E(t, 3.2, 3.5);
-  const heads = (s, days) => memo('cl' + P + s, () => card(0, 0, w, h, 64) + rect(3, 3, w - 6, h * .2, 'r') + letters(s, w / 2, h * .2 + 34, P ? 1 : 1.1, { mid: 1 }) + seq(days, i => rect(16 + i % 7 * (w - 32) / 7, h * .53 + floor(i / 7) * h * .09, (w - 32) / 7 * .62, h * .055, 'i')).join(''));
+  const heads = (s, days) => memo('cl' + P + s, () => card(0, 0, w, h, 64) + rect(3, 3, w - 6, h * .2, 'r') + letters(s, w / 2, h * .2 + 34, P ? 1.06 : 1.1, { mid: 1 }) + seq(days, i => rect(16 + i % 7 * (w - 32) / 7, h * .53 + floor(i / 7) * h * .09, (w - 32) / 7 * .62, h * .055, 'i')).join(''));
   const L = E(t, rel, rel + .85), q = t < rel ? 0 : t - rel, fx = P ? 118 : cx + 20, py = num(cy + yank * 46, F - 14, L * L * .5 + L * .5), page7 = `<g opacity="${(1 - E(L, .55, .95)).toFixed(2)}">` + at(num(cx + w / 2 - yank * 8, fx + w / 2, L) + sin(q * 8) * 26 * (1 - L), py + h / 2 - 60 * L, `<g transform="translate(${-w / 2} ${-h / 2})">${heads('Feb 2027', 28)}</g>`, (sin(q * 8 + 1) * 14 * cl(q * 4) - 10 * yank) * (1 - L)) + '</g>';
   const circ = E(t, 1.05, 1.4), r1 = [cx + 16 + (w - 32) / 7 * .31, cy + h * .557], cal = `<g transform="translate(${cx} ${cy})">${heads('March 2027', 31)}</g>` + (circ > 0 ? line(part(seq(22, i => { const a = i / 20 * 2 * PI - 1; return [r1[0] + cos(a) * (14 + i * .1), r1[1] + sin(a) * (12 + i * .1)] }), circ), 4, 65, { c: 'r', step: 3, taper: .8 }) : '');
   let p = stand(x, F, { c: dn * 74 + bump(t, P ? 2.5 : 3.1, P ? 3.2 : 3.75) * 58, l: 6 + ant * 5 - yank * (1 - bend) * 9 + dn * 12 - rise * 6 + set * 6 + bump(t, P ? 2.5 : 3.1, P ? 3.2 : 3.75) * 12, tilt: -7 * reach * (1 - yank) + dn * 16, ...live(t + .5) });
