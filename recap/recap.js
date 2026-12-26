@@ -237,7 +237,7 @@ const scenes = [
   } },
   /* 5: the limits go up next to the results */
   { d: 3.1, still: 2.9, to: '#more-rag', note: 'I write down where it breaks', alt: 'Next to a results sheet he pins a second one titled: Where it breaks.', f(t, P, F) {
-  const x = P ? 72 : 262, w = P ? 142 : 190, h = P ? 190 : 232, X = P ? 182 : 384, Y = P ? 52 : 126, rx = P ? 344 : 624, rw = P ? 122 : 176;
+  const x = P ? 72 : 262, w = P ? 160 : 212, h = P ? 190 : 232, X = P ? 172 : 384, Y = P ? 52 : 126, rx = P ? 344 : 624, rw = P ? 122 : 176;
   const gr = E(t, .05, .4), up = back(t, .5, 1.05), pinA = E(t, 1.05, 1.22), hit = E(t, 1.28, 1.36), off = E(t, 1.5, 1.95), c0 = [X + w / 2 + 4, F - h / 2 - 4], c1 = [X + w / 2, Y + h / 2], c = mix(c0, c1, up);
   const rot = num(-7, 0, up) + ring(t, 1.34, 20, 5) * 2.2, dn = gr * (1 - E(t, .45, .85));
   const p = stand(x, F, { c: dn * 52, l: 6 + dn * 14 + (pinA - hit) * -5 + hit * (1 - off) * 7 - off * 8, tilt: dn * 14 - 5 * up, ...live(t + 2.2) }), a = p.hn, b = p.hf;
