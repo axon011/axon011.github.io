@@ -14,7 +14,7 @@ the page itself, on recorded data: nothing on the page calls a model.
 
 - One page, `index.html`, with all CSS and JavaScript inline. Plain HTML, CSS and JS: no framework, no build step.
 - The page is one storyboard. `index.html` draws the frames, the line between them and the figure in each scene with the pen from `recap/recap.js`.
-- Fonts: Schibsted Grotesk for text, Shantell Sans inside the drawings (both OFL), subsets served from `fonts/`. Light and dark themes follow the OS setting or the toggle.
+- Fonts: Schibsted Grotesk for text, Shantell Sans inside the drawings (both OFL), subsets served from `fonts/`. One light colour scheme.
 - `activity.json` holds the last commit and latest CI result for the featured repos. A scheduled GitHub Actions
   workflow (`.github/workflows/activity.yml`) rewrites it daily; the page reads it from the same origin.
 - Visit counts use GoatCounter (no cookies). The counting script is served from this repo (`js/goatcounter-count.js`).

@@ -4,24 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#b9e0ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f2c3b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b9e0ec">
 <title>Page not found · Aravind Pradeep</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="preload" href="/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<script>
-/* same theme resolution as the main page: saved choice, else the OS setting; storage can throw */
-(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}
-if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
-document.documentElement.classList.add(t);
-if(t==='dark')document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute('content','#0f2c3b');});})();
-</script>
 <style>
 /* the storyboard look of the main page, trimmed to what this page uses */
 @font-face{font-family:Schib;src:url(/fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{--wall:#b9e0ec;--paper:#fbfdfd;--ink:#1a2140;--soft:#3d4766;--shirt:#8fd0e4;--red:#b5210f;--hair:#1a2140;--onink:#fbfdfd;color-scheme:light}
-html.dark{--wall:#0f2c3b;--paper:#173b4d;--ink:#eef7fa;--soft:#c3dae2;--shirt:#2f7f9d;--red:#ff8b78;--hair:#081a24;--onink:#0f2c3b;color-scheme:dark}
+:root{--wall:#b9e0ec;--paper:#fbfdfd;--ink:#1a2140;--soft:#3d4766;--shirt:#8fd0e4;--red:#b5210f;--hair:#1a2140;--onink:#fbfdfd;color-scheme:only light}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 20px;background:var(--wall);color:var(--ink);font:400 18px/1.5 Schib,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
